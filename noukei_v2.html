@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>脳・神経系 GAMBA 江原予備校</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f1a;--sf:#111827;--sf2:#1a2234;--sf3:#243040;
+  --ac:#ef4444;--ac2:#f97316;--ac3:#22c55e;--ac4:#3b82f6;--ac5:#a78bfa;
+  --tx:#e2e8f0;--txd:#64748b;--txm:#94a3b8;
+  --bd:#1e2d3d;--bd2:#2d3f52;
+  --rankA:#22c55e;--rankB:#f59e0b;--rankC:#ef4444;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;}
+.page{display:none;}.page.active{display:block;}
+.container{max-width:900px;margin:0 auto;padding:20px 16px;}
+
+/* NAV */
+.nav{background:var(--sf);border-bottom:1px solid var(--bd);padding:0 16px;display:flex;align-items:center;gap:0;position:sticky;top:0;z-index:100;overflow-x:auto;}
+.nav-logo{font-family:'Noto Serif JP',serif;font-size:15px;font-weight:900;padding:14px 16px 14px 0;white-space:nowrap;border-right:1px solid var(--bd);margin-right:8px;}
+.nav-logo span{background:linear-gradient(135deg,#a78bfa,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-btn{padding:14px 14px;font-size:12px;color:var(--txd);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .15s;background:none;border-left:none;border-right:none;border-top:none;font-family:'Noto Sans JP',sans-serif;}
+.nav-btn:hover{color:var(--tx);}
+.nav-btn.active{color:var(--ac5);border-bottom-color:var(--ac5);}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:20px;}
+.page-header h1{font-family:'Noto Serif JP',serif;font-size:22px;font-weight:900;background:linear-gradient(135deg,#a78bfa,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.page-header p{font-size:13px;color:var(--txd);margin-top:6px;}
+
+/* CARDS */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:12px;}
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.unit-card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.unit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#a78bfa,#6366f1);}
+.unit-card:hover{border-color:var(--ac5);transform:translateY(-2px);}
+.unit-card.rank-A{border-color:rgba(34,197,94,.4);}
+.unit-card.rank-B{border-color:rgba(245,158,11,.4);}
+.unit-card.rank-C{border-color:rgba(239,68,68,.4);}
+.unit-icon{font-size:28px;margin-bottom:8px;}
+.unit-name{font-size:14px;font-weight:700;margin-bottom:4px;}
+.unit-desc{font-size:11px;color:var(--txd);margin-bottom:10px;}
+.unit-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.q-count{font-size:11px;color:var(--txm);font-family:'DM Mono',monospace;}
+.rank-btn{font-size:10px;padding:2px 7px;border-radius:4px;border:1px solid var(--bd2);background:var(--sf2);color:var(--txd);cursor:pointer;font-family:'DM Mono',monospace;transition:all .1s;}
+.rank-btn.sel.A{background:rgba(34,197,94,.15);color:#22c55e;border-color:rgba(34,197,94,.4);}
+.rank-btn.sel.B{background:rgba(245,158,11,.15);color:#f59e0b;border-color:rgba(245,158,11,.4);}
+.rank-btn.sel.C{background:rgba(239,68,68,.15);color:#ef4444;border-color:rgba(239,68,68,.4);}
+.rank-badge{font-size:10px;padding:2px 8px;border-radius:4px;margin-top:6px;display:inline-block;}
+.done-check{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txd);margin-top:8px;}
+.done-check input{width:14px;height:14px;cursor:pointer;}
+
+/* PROGRESS SUMMARY */
+.progress-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.prog-card{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px;text-align:center;}
+.prog-num{font-family:'DM Mono',monospace;font-size:28px;font-weight:700;line-height:1;}
+.prog-label{font-size:10px;color:var(--txd);margin-top:4px;}
+
+/* STUDY TEXT */
+.stabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.stab{padding:6px 14px;border-radius:20px;font-size:12px;border:1px solid var(--bd2);background:var(--sf2);color:var(--txd);cursor:pointer;transition:all .15s;}
+.stab:hover{border-color:var(--ac5);}
+.stab.sa{background:rgba(167,139,250,.15);border-color:var(--ac5);color:var(--ac5);}
+.study-content{line-height:1.8;font-size:14px;color:var(--tx);}
+.study-content h3{font-family:'Noto Serif JP',serif;font-size:16px;color:var(--ac5);margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--bd);}
+.study-content h4{font-size:13px;font-weight:700;color:var(--txm);margin:12px 0 6px;font-family:'DM Mono',monospace;letter-spacing:1px;}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:14px;margin-bottom:10px;}
+.nb{background:rgba(167,139,250,.08);border-left:3px solid var(--ac5);padding:8px 12px;border-radius:0 6px 6px 0;font-size:12px;color:var(--txm);margin:8px 0;}
+.nb.w{background:rgba(239,68,68,.08);border-left-color:var(--ac);}
+.nb.g{background:rgba(34,197,94,.08);border-left-color:var(--ac3);}
+table.dt{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0;}
+table.dt th{background:var(--sf2);padding:6px 10px;text-align:left;color:var(--txm);font-weight:500;border:1px solid var(--bd);}
+table.dt td{padding:6px 10px;border:1px solid var(--bd);color:var(--tx);}
+table.dt tr:hover td{background:var(--sf2);}
+
+/* QUIZ */
+.quiz-wrap{max-width:700px;margin:0 auto;}
+#quiz-mode-select .btn{margin-bottom:8px;}
+.q-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.q-num{font-family:'DM Mono',monospace;font-size:12px;color:var(--txd);}
+.q-unit-tag{font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(167,139,250,.15);color:var(--ac5);border:1px solid rgba(167,139,250,.3);}
+.q-prog{height:4px;background:var(--bd2);border-radius:2px;margin-bottom:16px;}
+#qprogfill{height:100%;background:linear-gradient(90deg,#a78bfa,#6366f1);border-radius:2px;transition:width .3s;}
+.q-cat{font-size:10px;color:var(--txd);font-family:'DM Mono',monospace;margin-bottom:8px;}
+.q-text{font-size:15px;font-weight:500;line-height:1.7;margin-bottom:16px;padding:14px;background:var(--sf2);border-radius:8px;border:1px solid var(--bd);}
+.choices{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.choice{padding:12px 16px;border-radius:8px;border:1px solid var(--bd2);background:var(--sf);color:var(--tx);font-size:13px;cursor:pointer;text-align:left;transition:all .15s;display:flex;align-items:flex-start;gap:10px;font-family:'Noto Sans JP',sans-serif;}
+.choice:hover:not(:disabled){border-color:var(--ac5);background:rgba(167,139,250,.08);}
+.choice.correct{border-color:var(--ac3);background:rgba(34,197,94,.12);color:#22c55e;}
+.choice.wrong{border-color:var(--ac);background:rgba(239,68,68,.12);color:#ef4444;}
+.choice:disabled{cursor:default;}
+.choice-num{font-family:'DM Mono',monospace;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.q-exp{max-height:0;overflow:hidden;transition:max-height .3s;}
+.q-exp.show{max-height:400px;}
+.exp-inner{padding:12px;background:var(--sf2);border-radius:8px;border-left:3px solid var(--ac5);font-size:13px;line-height:1.7;color:var(--txm);margin-bottom:12px;}
+.q-next-btn{display:none;}
+
+/* RESULT */
+.result-card{text-align:center;padding:32px 20px;}
+.res-pct{font-family:'DM Mono',monospace;font-size:64px;font-weight:700;background:linear-gradient(135deg,#a78bfa,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+/* UNIT SELECT */
+#unit-select-panel{display:none;padding:12px;background:var(--sf2);border-radius:8px;margin-bottom:12px;}
+#unit-select-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+
+/* BTN */
+.btn{padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:'Noto Sans JP',sans-serif;transition:all .15s;}
+.btn-primary{background:linear-gradient(135deg,#a78bfa,#6366f1);color:#fff;}
+.btn-primary:hover{opacity:.9;}
+.btn-secondary{background:var(--sf2);color:var(--tx);border:1px solid var(--bd2);}
+.btn-secondary:hover{border-color:var(--ac5);}
+.btn-danger{background:rgba(239,68,68,.15);color:#ef4444;border:1px solid rgba(239,68,68,.3);}
+.review-badge{background:var(--ac);color:#fff;border-radius:10px;font-size:10px;padding:1px 6px;font-family:'DM Mono',monospace;margin-left:4px;}
+
+/* FIG MODAL */
+.fig-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:6px;border:1px solid rgba(167,139,250,.4);background:rgba(167,139,250,.08);color:var(--ac5);font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;font-family:'Noto Sans JP',sans-serif;margin-top:8px;}
+.fig-btn:hover{background:rgba(167,139,250,.18);border-color:var(--ac5);}
+.fig-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:8000;align-items:center;justify-content:center;padding:16px;}
+.fig-modal.open{display:flex;}
+.fig-box{background:#fff;border-radius:14px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;padding:20px;}
+.fig-box-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e5e7eb;}
+.fig-box-title{font-family:'Noto Serif JP',serif;font-size:16px;font-weight:900;color:#1f2937;}
+.fig-close-btn{width:30px;height:30px;border-radius:50%;border:1px solid #d1d5db;background:#f3f4f6;color:#6b7280;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;}
+.fig-close-btn:hover{background:var(--ac5);color:#fff;border-color:var(--ac5);}
+.exp-fig{margin-top:12px;border-top:1px solid var(--bd);padding-top:12px;}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--sf2);border:1px solid var(--bd2);padding:8px 20px;border-radius:20px;font-size:12px;color:var(--tx);z-index:9000;opacity:0;transition:opacity .3s;pointer-events:none;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:600px){.progress-summary{grid-template-columns:repeat(2,1fr);}.unit-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">🧠 <span>脳・神経系</span></div>
+  <button class="nav-btn active" onclick="nav('home')">🏠 ホーム</button>
+  <button class="nav-btn" onclick="nav('study')">📖 テキスト</button>
+  <button class="nav-btn" onclick="nav('quiz');showQuizMenu()">✏️ 演習</button>
+  <button class="nav-btn" id="review-nav" onclick="nav('quiz');startReviewQuiz()">🔁 復習<span class="review-badge" id="rev-badge" style="display:none">0</span></button>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="page-home">
+<div class="container">
+  <div class="page-header">
+    <h1>🧠 脳・神経系</h1>
+    <p>単元名をクリックすると要点テキストが表示されます。テキストを確認してから演習を始めましょう。</p>
+  </div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;font-size:12px;">
+    <span style="color:var(--rankA);"><span style="font-weight:700;">A</span> 確認済み・得意</span>
+    <span style="color:var(--rankB);"><span style="font-weight:700;">B</span> 再度チェック</span>
+    <span style="color:var(--rankC);"><span style="font-weight:700;">C</span> 苦手・難しい</span>
+    <span style="color:var(--txd);">☐ 未完了 / ☑ 完了</span>
+  </div>
+  <div class="progress-summary" id="prog-summary"></div>
+  <div id="cover-table" class="card" style="margin-bottom:16px;"></div>
+  <div class="unit-grid" id="unit-grid"></div>
+</div>
+</div>
+
+<!-- ═══ STUDY ═══ -->
+<div class="page" id="page-study">
+<div class="container">
+  <div class="page-header"><h1>📖 テキスト</h1></div>
+  <div class="stabs" id="study-stabs"></div>
+  <div class="study-content" id="study-body"></div>
+</div>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div class="page" id="page-quiz">
+<div class="container">
+  <div class="page-header"><h1>✏️ 演習</h1></div>
+  <div class="quiz-wrap">
+    <div id="quiz-mode-select">
+      <button class="btn btn-primary" style="width:100%;margin-bottom:8px;" onclick="startQuiz('all')">
+        🔀 全問題（ランダム）<br><span style="font-size:11px;font-weight:400;opacity:.8">全 <span id="total-q-count">0</span> 問からランダム出題</span>
+      </button>
+      <button class="btn btn-secondary" style="width:100%;margin-bottom:8px;" onclick="showUnitSelect()">
+        📚 単元を選んで演習
+      </button>
+      <div id="unit-select-panel">
+        <div id="unit-select-list"></div>
+        <button class="btn btn-primary" id="start-selected-btn" disabled onclick="startQuizSelected()">選択した単元で開始</button>
+      </div>
+    </div>
+
+    <div id="quiz-area" style="display:none;">
+      <div class="q-header">
+        <span class="q-unit-tag" id="q-unit-label"></span>
+        <span class="q-num" id="q-num-label">1 / 1</span>
+      </div>
+      <div class="q-prog"><div id="qprogfill" style="width:0%"></div></div>
+      <div class="q-cat" id="q-cat-tag"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="choices" id="q-choices"></div>
+      <div class="q-exp" id="q-exp">
+        <div class="exp-inner" id="q-exp-text"></div>
+      </div>
+      <button class="btn btn-primary q-next-btn" id="q-next-btn" onclick="nextQuestion()">次の問題 →</button>
+      <button class="btn btn-secondary" style="margin-top:8px;" onclick="endQuiz()">終了</button>
+    </div>
+
+    <div id="quiz-result" style="display:none;">
+      <div class="card result-card">
+        <div class="res-pct" id="res-pct">0%</div>
+        <div style="font-size:14px;color:var(--txm);margin:8px 0;" id="res-msg"></div>
+        <div style="display:flex;justify-content:center;gap:24px;margin:16px 0;font-family:'DM Mono',monospace;">
+          <div style="text-align:center;"><div style="font-size:24px;color:var(--ac3);" id="res-ok">0</div><div style="font-size:11px;color:var(--txd);">正解</div></div>
+          <div style="text-align:center;"><div style="font-size:24px;color:var(--ac);" id="res-ng">0</div><div style="font-size:11px;color:var(--txd);">不正解</div></div>
+          <div style="text-align:center;"><div style="font-size:24px;color:var(--txm);" id="res-tot">0</div><div style="font-size:11px;color:var(--txd);">合計</div></div>
+        </div>
+        <div id="wrong-summary" style="text-align:left;"></div>
+        <button class="btn btn-primary" style="margin-top:16px;" onclick="showQuizMenu();nav('quiz')">もう一度</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 図モーダル -->
+<div class="fig-modal" id="fig-modal">
+  <div class="fig-box">
+    <div class="fig-box-header">
+      <div class="fig-box-title" id="fig-modal-title"></div>
+      <button class="fig-close-btn" onclick="closeFigModal()">×</button>
+    </div>
+    <div id="fig-modal-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════ DATA ═══════════════
+const UNITS = [
+  {id:'u01',icon:'🧠',name:'神経系の構造',desc:'中枢・末梢・脳の各部位・脳神経12対・自律神経'},
+  {id:'u02',icon:'😵',name:'意識障害・頭蓋内圧亢進',desc:'JCS・GCS・頭蓋内圧亢進・脳ヘルニア・頭部外傷'},
+  {id:'u03',icon:'💬',name:'高次脳機能障害',desc:'失語（ブローカ・ウェルニッケ）・失行・失認・半側空間無視'},
+  {id:'u04',icon:'🩸',name:'脳血管疾患',desc:'脳梗塞・脳出血・くも膜下出血・TIA・看護'},
+  {id:'u05',icon:'🌿',name:'認知症',desc:'アルツハイマー型・脳血管性・レビー小体型・HDS-R・MMSE・看護'},
+  {id:'u06',icon:'🤲',name:'パーキンソン病・ALS',desc:'4大症状・L-ドパ・すくみ足・ALS呼吸管理・重症筋無力症'},
+];
+
+const STUDY_SECTIONS = [
+  { id:'ss1', unitId:'u01', label:'🧠 神経系の構造',
+    content:`
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🧠 中枢神経系と末梢神経系</div>
+<table class="dt">
+<tr><th>分類</th><th>構成</th><th>主な機能</th></tr>
+<tr><td><strong>中枢神経系</strong></td><td>脳＋脊髄</td><td>運動・感覚・自律神経機能を統合・制御</td></tr>
+<tr><td><strong>末梢神経系</strong></td><td>脳神経（12対）＋脊髄神経（31対）</td><td>中枢と末梢の各器官を結ぶ</td></tr>
+</table>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🏛️ 脳の各部位と機能</div>
+<table class="dt">
+<tr><th>部位</th><th>主な機能</th></tr>
+<tr><td><strong>大脳</strong>（前頭葉・頭頂葉・側頭葉・後頭葉）</td><td>思考・判断・記憶・言語・感覚・運動</td></tr>
+<tr><td>前頭葉</td><td>精神活動・<span style="color:#ef4444;">運動野（中心前回）</span>・ブローカ野（運動性言語）</td></tr>
+<tr><td>頭頂葉</td><td><span style="color:#ef4444;">体性感覚野（中心後回）</span>・感覚統合</td></tr>
+<tr><td>側頭葉</td><td>聴覚・ウェルニッケ野（感覚性言語）・記憶（海馬）</td></tr>
+<tr><td>後頭葉</td><td><span style="color:#ef4444;">視覚野</span></td></tr>
+<tr><td><strong>間脳</strong>（視床・視床下部）</td><td>視床：感覚の中継│視床下部：体温・体液・自律神経の中枢</td></tr>
+<tr><td><strong>小脳</strong></td><td>平衡・眼球運動・歩行・筋緊張・姿勢の協調</td></tr>
+<tr><td><strong>脳幹</strong>（中脳・橋・延髄）</td><td>呼吸・循環中枢・生命維持に不可欠な自律機能</td></tr>
+<tr><td><strong>脊髄</strong></td><td>運動・感覚の伝導路・反射の中枢（L1-2で終わる・馬尾）</td></tr>
+</table>
+<div class="nb">💡 視覚野は後頭葉、聴覚野は側頭葉、体性感覚野は頭頂葉</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🔌 錐体路と錐体外路</div>
+<table class="dt">
+<tr><th>経路</th><th>役割</th><th>障害時の麻痺</th></tr>
+<tr><td><strong style="color:#ef4444;">錐体路</strong>（皮質脊髄路）</td><td>随意運動（大脳皮質→脊髄）</td><td>中枢性麻痺（痙性麻痺・反射亢進・バビンスキー陽性）</td></tr>
+<tr><td><strong>錐体外路</strong></td><td>円滑な随意運動の調節</td><td>パーキンソン病の症状（振戦・筋強剛）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🧬 脳神経12対（国試頻出）</div>
+<table class="dt">
+<tr><th>番号</th><th>名称</th><th>主な機能</th><th>障害症状</th></tr>
+<tr><td>Ⅱ</td><td>視神経</td><td>視覚</td><td>視力障害・視野欠損・対光反射消失</td></tr>
+<tr><td>Ⅲ</td><td>動眼神経</td><td>眼球運動・瞳孔縮小</td><td>眼瞼下垂・散瞳・対光反射消失</td></tr>
+<tr><td>Ⅴ</td><td>三叉神経</td><td>顔面・頭部の感覚・咀嚼運動</td><td>顔面感覚異常・角膜反射消失</td></tr>
+<tr><td>Ⅶ</td><td>顔面神経</td><td>表情筋・涙腺・唾液腺</td><td>顔面麻痺・角膜反射消失</td></tr>
+<tr><td>Ⅸ</td><td>舌咽神経</td><td>舌後1/3味覚・嚥下</td><td>嚥下障害</td></tr>
+<tr><td>Ⅹ</td><td>迷走神経</td><td>内臓感覚・呼吸・嚥下</td><td>嗄声（片側麻痺）・嚥下障害</td></tr>
+<tr><td>Ⅻ</td><td>舌下神経</td><td>舌の運動</td><td>構音障害・舌の偏位</td></tr>
+</table>
+<div class="nb">💡 Ⅰ・ⅡのみがまずI 脳から出る、Ⅲ・ⅣはI 中脳から、V〜ⅦI は橋から、Ⅸ〜ⅩⅡは延髄から</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">⚡ 自律神経（交感 vs 副交感）</div>
+<table class="dt">
+<tr><th>器官</th><th>交感神経（緊張↑・興奮）</th><th>副交感神経（安静・休息）</th></tr>
+<tr><td>瞳孔</td><td style="color:#ef4444;font-weight:700;">散大</td><td>縮小</td></tr>
+<tr><td>心拍数</td><td style="color:#ef4444;">増加</td><td style="color:#3b82f6;">減少</td></tr>
+<tr><td>血圧</td><td style="color:#ef4444;">上昇</td><td style="color:#3b82f6;">下降</td></tr>
+<tr><td>気管支</td><td>拡張</td><td>収縮</td></tr>
+<tr><td>消化管運動</td><td>抑制</td><td style="color:#3b82f6;">促進</td></tr>
+<tr><td>膀胱（排尿筋）</td><td>弛緩（蓄尿）</td><td>収縮（排尿）</td></tr>
+<tr><td>汗腺</td><td>分泌増加</td><td>—</td></tr>
+<tr><td>皮膚（立毛筋）</td><td style="color:#ef4444;">収縮（鳥肌）</td><td>—</td></tr>
+</table>
+<div class="nb w">⚠️ 自律神経の中枢は間脳の<strong>視床下部</strong>。神経伝達物質：交感神経末端→ノルアドレナリン（NA）、副交感神経末端→アセチルコリン（ACh）</div>
+</div>
+`},
+
+  { id:'ss2', unitId:'u02', label:'😵 意識障害・頭蓋内圧亢進',
+    content:`
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">💡 意識障害の評価スケール</div>
+<div style="font-size:12px;font-weight:700;color:var(--txm);margin-bottom:8px;">▼ ジャパン・コーマ・スケール（JCS）— 点数が高いほど重症</div>
+<table class="dt">
+<tr><th colspan="2">Ⅰ. 刺激なしで覚醒（1桁）</th></tr>
+<tr><td>1</td><td>意識清明とはいえない</td></tr>
+<tr><td>2</td><td>見当識障害がある</td></tr>
+<tr><td>3</td><td>自分の名前・生年月日が言えない</td></tr>
+<tr><th colspan="2">Ⅱ. 刺激で覚醒（2桁）</th></tr>
+<tr><td>10</td><td>普通の呼びかけで容易に開眼</td></tr>
+<tr><td>20</td><td>大きな声/体を揺さぶると開眼</td></tr>
+<tr><td>30</td><td>痛み刺激＋呼びかけでかろうじて開眼</td></tr>
+<tr><th colspan="2">Ⅲ. 刺激しても覚醒しない（3桁）</th></tr>
+<tr><td>100</td><td>痛み刺激に対し払いのける動作</td></tr>
+<tr><td>200</td><td>痛み刺激で少し手足を動かす</td></tr>
+<tr><td>300</td><td>痛み刺激に全く反応しない</td></tr>
+</table>
+<div class="nb">💡 JCSは点数<strong>高いほど</strong>重症。健常者は「0」と表記。</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">▼ グラスゴー・コーマ・スケール（GCS）— 点数が低いほど重症（3〜15点）</div>
+<table class="dt">
+<tr><th>機能</th><th>内容</th><th>点数</th></tr>
+<tr><td rowspan="4"><strong>開眼（E）</strong></td><td>自然に開眼</td><td>4</td></tr>
+<tr><td>命令で開眼</td><td>3</td></tr>
+<tr><td>痛みで開眼</td><td>2</td></tr>
+<tr><td>開眼しない</td><td>1</td></tr>
+<tr><td rowspan="5"><strong>言語（V）</strong></td><td>見当識がある</td><td>5</td></tr>
+<tr><td>意味のない会話</td><td>4</td></tr>
+<tr><td>意味のない単語</td><td>3</td></tr>
+<tr><td>単語にならない発声</td><td>2</td></tr>
+<tr><td>反応なし</td><td>1</td></tr>
+<tr><td rowspan="6"><strong>運動（M）</strong></td><td>命令どおりできる</td><td>6</td></tr>
+<tr><td>痛みの部位がわかる</td><td>5</td></tr>
+<tr><td>痛みに手足を引き込む</td><td>4</td></tr>
+<tr><td>病的屈曲（除皮質硬直）</td><td>3</td></tr>
+<tr><td>伸展反応（除脳硬直）</td><td>2</td></tr>
+<tr><td>反応なし</td><td>1</td></tr>
+</table>
+<div class="nb w">⚠️ GCSは<strong>点数低いほど</strong>重症（JCSと逆）。合計3〜15点。</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🔺 頭蓋内圧亢進</div>
+<table class="dt">
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>定義</td><td>髄液圧が<strong style="color:#ef4444;">200mmH₂O以上</strong>（基準値60〜180）</td></tr>
+<tr><td>三徴候</td><td><strong style="color:#ef4444;">①頭痛（起床時に強い）②悪心・嘔吐③うっ血乳頭</strong></td></tr>
+<tr><td>進行すると</td><td>外転神経麻痺→複視、意識障害、クッシング現象（血圧↑・徐脈）</td></tr>
+<tr><td>脳ヘルニア</td><td>脳組織が頭蓋腔内を越えて押し出される→生命の危機</td></tr>
+</table>
+<div class="nb">💡 看護：頭部<strong>30度挙上</strong>（セミファウラー位）→心臓への静脈還流↑→頭蓋内圧↓</div>
+<div class="nb w">⚠️ 咳嗽・努責は頭蓋内圧を上昇させるため、誤嚥・便秘に注意</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🩹 頭部外傷（硬膜外血腫 vs 硬膜下血腫）</div>
+<table class="dt">
+<tr><th>種類</th><th>特徴</th><th>CT所見</th></tr>
+<tr><td><strong>急性硬膜外血腫</strong></td><td>頭蓋骨折による中硬膜動脈の出血。<span style="color:#ef4444;">意識清明期</span>あり→急激な意識障害</td><td><span style="color:#ef4444;">凸レンズ型</span>の高吸収域</td></tr>
+<tr><td><strong>急性硬膜下血腫</strong></td><td>脳表在血管の断裂。意識清明期（なし/短い）。高度の脳挫傷を伴う</td><td><span style="color:#ef4444;">三日月型</span>の高吸収域</td></tr>
+<tr><td><strong>慢性硬膜下血腫</strong></td><td>軽微な外傷後<span style="color:#ef4444;">3週間以降</span>に発症。高齢者・アルコール多飲者に多い</td><td>三日月型の低吸収域</td></tr>
+</table>
+</div>
+`},
+
+  { id:'ss3', unitId:'u03', label:'💬 高次脳機能障害',
+    content:`
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">💬 失語症（ブローカ vs ウェルニッケ）</div>
+<table class="dt">
+<tr><th></th><th style="color:#ef4444;">ブローカ失語（運動性失語）</th><th style="color:#3b82f6;">ウェルニッケ失語（感覚性失語）</th></tr>
+<tr><td>障害部位</td><td style="color:#ef4444;">前頭葉のブローカ野</td><td style="color:#3b82f6;">側頭葉のウェルニッケ野</td></tr>
+<tr><td>発話</td><td>非流暢（電文体・助詞を抜かす）</td><td>流暢（新造語・錯語が多い）</td></tr>
+<tr><td>言語理解</td><td>比較的保たれる</td><td style="color:#ef4444;">障害される（理解不可）</td></tr>
+<tr><td>看護のポイント</td><td>「はい/いいえ」で答えられる閉じた質問を使う</td><td>短文・単語・イラスト・ジェスチャーで対応</td></tr>
+</table>
+<div class="nb w">⚠️ 失語患者への看護：✅障害種類に応じたコミュニケーション ✅回復に時間がかかることを説明 ✅肯定的態度でよき支援者であることを伝える</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🧩 その他の高次脳機能障害</div>
+<table class="dt">
+<tr><th>障害名</th><th>定義</th><th>具体例</th></tr>
+<tr><td><strong>失行</strong></td><td>麻痺や運動障害はないが目的の行為ができない</td><td>着衣失行（服を前後逆に着る）</td></tr>
+<tr><td><strong>失認</strong></td><td>対象物が何であるか認識できない</td><td>病態失認（病気の認識なし）</td></tr>
+<tr><td><strong style="color:#ef4444;">半側空間無視</strong></td><td>片側の空間を認識できない</td><td>食事の片側だけ残す・一方向にぶつかる</td></tr>
+<tr><td><strong>記憶障害</strong></td><td>新しいことが覚えられない（近時記憶障害）</td><td>アルツハイマー型認知症の初期症状</td></tr>
+<tr><td><strong>遂行機能障害</strong></td><td>物事を計画的に行えない</td><td>日常の家事・仕事が段取りよくできない</td></tr>
+</table>
+<div class="nb">💡 半側空間無視は<strong>劣位半球（非優位半球）の頭頂葉</strong>の障害で生じる。右脳障害→左側無視が多い。</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">📋 フィジカルアセスメント（神経系）</div>
+<table class="dt">
+<tr><th>検査</th><th>方法・結果</th><th>意義</th></tr>
+<tr><td><strong>対光反射</strong></td><td>光で縮瞳（2mm以下）が正常。間接対光反射も確認</td><td>脳幹機能・動眼神経の評価</td></tr>
+<tr><td><strong>バビンスキー徴候</strong></td><td>足底を刺激→<span style="color:#ef4444;">母趾が背屈・他趾が扇状</span>に開く＝陽性</td><td>上位運動ニューロン（錐体路）障害の所見★新生児では正常</td></tr>
+<tr><td><strong>バレー徴候</strong></td><td>前腕を伸ばし閉眼保持→麻痺側が回内しながら下降</td><td>軽度の片麻痺（錐体路障害）の検出</td></tr>
+<tr><td><strong>膝蓋腱反射</strong></td><td>ハンマーで膝蓋腱を叩打→膝が伸展</td><td>L2〜4支配。上位運動ニューロン障害で亢進</td></tr>
+</table>
+</div>
+`},
+
+  { id:'ss4', unitId:'u04', label:'🩸 脳血管疾患',
+    content:`
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🩸 脳卒中の分類</div>
+<table class="dt">
+<tr><th></th><th style="color:#3b82f6;">脳梗塞</th><th style="color:#ef4444;">脳出血</th><th style="color:#f59e0b;">くも膜下出血</th></tr>
+<tr><td>機序</td><td>脳動脈閉塞→虚血</td><td>脳実質内出血</td><td>くも膜下腔への出血（動脈瘤破裂が80%以上）</td></tr>
+<tr><td>好発年齢</td><td>高・壮年〜高齢</td><td>日中活動時・起床直後</td><td><span style="color:#f59e0b;">40〜60歳（女性に多い）</span></td></tr>
+<tr><td>主症状</td><td>片麻痺・言語障害・意識障害（頭痛は少ない）</td><td>片麻痺・意識障害・頭痛</td><td><span style="color:#ef4444;">突然の激しい頭痛</span>・嘔吐・意識障害（麻痺は少ない）</td></tr>
+<tr><td>CT</td><td>発症直後は正常→12〜24時間後に低吸収域</td><td>高吸収域（白）</td><td>くも膜下腔に高吸収域</td></tr>
+<tr><td>特徴的治療</td><td>発症<span style="color:#ef4444;">4.5時間以内</span>にrt-PA（血栓溶解）</td><td>降圧・頭蓋内圧コントロール</td><td>動脈瘤クリッピング術・コイル塞栓術</td></tr>
+</table>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🔍 脳梗塞の病型（3種類）</div>
+<table class="dt">
+<tr><th></th><th>アテローム血栓性</th><th>ラクナ梗塞</th><th>脳塞栓症</th></tr>
+<tr><td>原因</td><td>主幹動脈の粥状硬化</td><td>穿通枝動脈の硬化</td><td>左心房内の血栓（心房細動）</td></tr>
+<tr><td>発症</td><td>睡眠中・安静時。段階状進行</td><td>日中活動時・起床直後。突然</td><td>突然・急激</td></tr>
+<tr><td>TIAの前駆</td><td>多い（約50%）</td><td>20〜25%</td><td>少ない（約10%）</td></tr>
+</table>
+<div class="nb w">⚠️ TIA（一過性脳虚血発作）：24時間以内に消失する症状。TIA後48時間以内に脳梗塞へ移行することが多い→緊急対応！</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🏥 くも膜下出血の合併症・看護</div>
+<table class="dt">
+<tr><th>合併症</th><th>発症時期</th><th>内容</th></tr>
+<tr><td><span style="color:#ef4444;">再出血</span></td><td>24時間以内が最多</td><td>初回出血後7〜14日以内に確率高。絶対安静・降圧が最優先</td></tr>
+<tr><td>脳血管攣縮</td><td>出血後4〜14日</td><td>片麻痺・意識障害を生じる。2〜3週で改善することが多い</td></tr>
+<tr><td>正常圧水頭症</td><td>数週〜数か月後</td><td>記憶障害・歩行障害・尿失禁（三徴）→脳室腹腔シャント</td></tr>
+</table>
+<div class="nb">💡 髄膜刺激症状：項部硬直・ケルニッヒ徴候・ブルジンスキー徴候・羞明・眼球圧痛</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🩺 脳卒中急性期の看護</div>
+<table class="dt">
+<tr><th>項目</th><th>ポイント</th></tr>
+<tr><td>体位</td><td>水平位〜頭部<strong>30度挙上</strong>（脳浮腫予防）</td></tr>
+<tr><td>血圧管理</td><td>脳梗塞直後の血圧低下は梗塞を悪化→<strong>適切な血圧維持</strong>が重要</td></tr>
+<tr><td>排便コントロール</td><td>努責→血圧上昇→再出血リスク。緩下薬使用</td></tr>
+<tr><td>リハビリ</td><td>発症早期から廃用症候群予防のため積極的リハビリ開始</td></tr>
+<tr><td>食事</td><td>流動食から開始。嚥下障害に注意</td></tr>
+</table>
+</div>
+`},
+
+  { id:'ss5', unitId:'u05', label:'🌿 認知症',
+    content:`
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🌿 認知症の種類と特徴</div>
+<table class="dt">
+<tr><th></th><th style="color:#a78bfa;">アルツハイマー型</th><th style="color:#3b82f6;">脳血管性</th><th style="color:#22c55e;">レビー小体型</th></tr>
+<tr><td>主な障害部位</td><td>頭頂葉・側頭葉（海馬）</td><td>さまざまな部位</td><td>後頭葉</td></tr>
+<tr><td>特徴的症状</td><td><span style="color:#a78bfa;">近時記憶障害★・物盗られ妄想</span></td><td><span style="color:#3b82f6;">まだら認知症・局所神経徴候・感情失禁</span></td><td><span style="color:#22c55e;">幻視★・パーキンソン症状・認知機能の変動</span></td></tr>
+<tr><td>経過</td><td>緩徐に進行（完治なし）</td><td>階段状に進行</td><td>緩徐に進行</td></tr>
+<tr><td>治療薬</td><td>コリンエステラーゼ阻害薬（ドネペジル等）・メマンチン</td><td>血圧コントロール・抗血小板薬</td><td>抗パーキンソン薬に注意</td></tr>
+</table>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">📋 認知症のスクリーニング検査</div>
+<table class="dt">
+<tr><th>検査</th><th>満点</th><th>認知症疑いの基準</th><th>評価内容</th></tr>
+<tr><td><strong>HDS-R</strong>（長谷川式認知症スケール）</td><td>30点</td><td><span style="color:#ef4444;">20点以下</span>で認知機能低下の疑い</td><td>記憶・見当識・計算・単語の記銘・流暢性</td></tr>
+<tr><td><strong>MMSE</strong></td><td>30点</td><td><span style="color:#ef4444;">23点以下</span>で認知機能低下の疑い</td><td>見当識・記銘力・注意・計算・言語・図形模写</td></tr>
+</table>
+<div class="nb">💡 HDS-Rは日本語版。MMSEは国際的に広く使用。どちらも30点満点だが判定基準が異なることに注意。</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🤝 認知症患者の看護（国試頻出）</div>
+<table class="dt">
+<tr><th>状況</th><th>適切な対応</th></tr>
+<tr><td>誤認・作話（物盗られ妄想等）</td><td><span style="color:#22c55e;">否定せず</span>、一緒に事実を確認する</td></tr>
+<tr><td>徘徊・帰宅願望</td><td>本人の思いを肯定し、<span style="color:#22c55e;">共感的・受容的</span>態度で安心感を与える。一緒に歩く</td></tr>
+<tr><td>幻視（幻覚）</td><td>周囲の環境を整え安心・安全の確保。否定も過度な同意もしない</td></tr>
+<tr><td>コミュニケーション</td><td>言い換え・身振り手振り・顔が見える位置で表情豊かに話す</td></tr>
+<tr><td>異食行動</td><td>無理やり取り上げず、手の届かない場所に片付けるか食べられる物と交換</td></tr>
+</table>
+<div class="nb w">⚠️ 認知症の症状：中核症状（記憶障害・見当識障害・失語・失行・失認・遂行機能障害）＋BPSD（行動・心理症状：妄想・幻覚・焦燥・睡眠障害・徘徊等）</div>
+</div>
+`},
+
+  { id:'ss6', unitId:'u06', label:'🤲 パーキンソン病・ALS',
+    content:`
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🤲 パーキンソン病の4大症状</div>
+<table class="dt">
+<tr><th>症状</th><th>内容</th></tr>
+<tr><td><strong style="color:#ef4444;">① 安静時振戦</strong></td><td>安静時に手足がふるえる（動くと止まる）</td></tr>
+<tr><td><strong style="color:#ef4444;">② 無動</strong></td><td>動けない・動作が遅い</td></tr>
+<tr><td><strong style="color:#ef4444;">③ 筋強剛（固縮）</strong></td><td>筋肉がこわばる（歯車様・鉛管様）</td></tr>
+<tr><td><strong style="color:#ef4444;">④ 姿勢保持障害</strong></td><td>前かがみ姿勢・転びやすい</td></tr>
+</table>
+<div class="nb">💡 原因：中脳<strong>黒質</strong>のドパミン産生細胞の変性脱落→ドパミン不足。40歳未満の罹患率は低く加齢で増加。</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">💊 パーキンソン病の治療・薬</div>
+<table class="dt">
+<tr><th>薬剤</th><th>作用・ポイント</th></tr>
+<tr><td><strong>L-ドパ（レボドパ）</strong></td><td>最も基本の薬。ドパミン補充。副作用：悪心・起立性低血圧・幻覚・妄想</td></tr>
+<tr><td>ドパミンアゴニスト</td><td>ドパミン受容体を直接刺激</td></tr>
+<tr><td>MAOB阻害薬</td><td>ドパミン分解酵素を阻害→ドパミン濃度を上昇</td></tr>
+<tr><td>抗コリン薬</td><td>振戦に有効。副作用：尿閉・便秘</td></tr>
+</table>
+<div class="nb w">⚠️ Wearing off現象：L-ドパの効果持続時間が短縮。On-off現象：服薬時間に無関係に急激な症状変動。</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">🚶 パーキンソン病の看護</div>
+<table class="dt">
+<tr><th>問題</th><th>看護・対応</th></tr>
+<tr><td>すくみ足（歩き出せない）</td><td>床に<span style="color:#22c55e;">視覚的目印</span>（テープなど）・<span style="color:#22c55e;">メトロノームのリズム</span>音に合わせて歩く</td></tr>
+<tr><td>前方突進現象</td><td>向かい合って手を引く。曲がり角は大きく曲がる</td></tr>
+<tr><td>転倒予防</td><td>手すり・すべり止め・低いベッド・障害物除去</td></tr>
+<tr><td>薬の中断</td><td>突然中止→悪性症候群（高熱・意識障害・筋強直）のリスク→服薬継続を指導</td></tr>
+<tr><td>便秘</td><td>食物繊維（野菜・海藻）摂取を指導</td></tr>
+</table>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">⚡ 筋萎縮性側索硬化症（ALS）</div>
+<table class="dt">
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>特徴</td><td>上位・下位運動ニューロン同時障害→全身の筋肉が進行性に萎縮</td></tr>
+<tr><td>発症</td><td>50歳以降が多い。男女比1.3:1。根治的治療なし</td></tr>
+<tr><td>症状</td><td>上肢末端（母指球筋）からの筋萎縮・筋力低下→球麻痺（構音・嚥下障害）→呼吸筋麻痺</td></tr>
+<tr><td><strong style="color:#22c55e;">陰性症状★</strong></td><td>感覚障害なし・膀胱直腸障害なし・眼球運動障害なし・褥瘡なし</td></tr>
+<tr><td>死因</td><td>誤嚥性肺炎・呼吸筋麻痺による呼吸不全</td></tr>
+<tr><td>看護</td><td>コミュニケーション手段確保（瞬き・文字板・意思伝達装置）・吸引器常備・誤嚥に注意した食事</td></tr>
+</table>
+<div class="nb w">⚠️ ALSでは感覚は保たれる。意識も清明で眼球運動も保たれるため、重度の筋麻痺があっても意思疎通が可能。</div>
+</div>
+
+<div class="card">
+<div style="font-size:13px;font-weight:700;color:var(--ac5);margin-bottom:10px;">💊 重症筋無力症（MG）</div>
+<table class="dt">
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>病態</td><td>神経筋接合部の<strong>アセチルコリン受容体への自己抗体</strong>→刺激伝達障害（自己免疫疾患）</td></tr>
+<tr><td>特徴的症状</td><td><span style="color:#ef4444;">易疲労性（動くと悪化・休むと回復）・日内変動（夕方に増悪）</span>・眼瞼下垂・複視</td></tr>
+<tr><td>検査</td><td>テンシロン試験（改善なら陽性）・誘発筋電図（反復刺激→振幅減衰）</td></tr>
+<tr><td>治療</td><td>コリンエステラーゼ阻害薬・副腎皮質ステロイド・胸腺摘出術</td></tr>
+<tr><td>クリーゼ</td><td>急激な筋力低下・呼吸困難→<strong>呼吸管理</strong>（気管挿管・人工呼吸器）最優先</td></tr>
+</table>
+</div>
+`},
+];
+
+const QUESTIONS = [
+  // ── u01 神経系の構造 ──
+  {id:'n101',unit:'u01',cat:'神経系の構造',q:'大脳で視覚野が存在する葉はどれか。',c:['前頭葉','頭頂葉','側頭葉','後頭葉'],a:3,e:'視覚野は後頭葉に、聴覚野は側頭葉に、体性感覚野は頭頂葉（中心後回）に、運動野は前頭葉（中心前回）に存在する。「後頭葉＝視覚」は国試必須の知識。'},
+  {id:'n102',unit:'u01',cat:'神経系の構造',q:'大脳で運動野が存在する部位はどれか。',c:['中心後回','中心前回','ブローカ野','ウェルニッケ野'],a:1,e:'運動野は前頭葉の中心前回にある。体性感覚野は中心後回。中心溝を挟んで前が運動野・後が感覚野と覚える。'},
+  {id:'n103',unit:'u01',cat:'神経系の構造',q:'体温・体液などの体内環境を調節する自律神経の中枢はどれか。',c:['大脳皮質','視床','視床下部','小脳'],a:2,e:'視床下部は体温・体液・本能行動（摂食・飲水）の中枢。自律神経・内分泌系の上位中枢でもある。視床は感覚情報の中継核（視覚・聴覚以外）。'},
+  {id:'n104',unit:'u01',cat:'神経系の構造',q:'小脳が障害されると主にどのような症状が現れるか。',c:['片麻痺','感覚障害','運動失調（平衡・協調運動の障害）','言語障害'],a:2,e:'小脳は平衡・眼球運動・歩行・筋緊張・姿勢の協調をつかさどる。障害されると運動失調（ふらつき・測定異常・企図振戦）が出現する。麻痺は起こらない点が重要。'},
+  {id:'n105',unit:'u01',cat:'神経系の構造',q:'バビンスキー徴候陽性の所見として正しいのはどれか。',c:['足底刺激で全趾が底屈する','足底刺激で母趾が背屈し他趾が扇状に開く','足底刺激で膝が屈曲する','足底刺激で足首が背屈する'],a:1,e:'バビンスキー徴候は錐体路を含む上位運動ニューロン障害で出現する病的反射。正常成人では全趾が底屈（足底反射）。母趾背屈＋他趾扇状開＝陽性。新生児では生理的にみられ生後1〜2年で消失。'},
+  {id:'n106',unit:'u01',cat:'神経系の構造',q:'対光反射に関与する脳神経の組み合わせで正しいのはどれか。',c:['視神経（Ⅱ）→顔面神経（Ⅶ）','視神経（Ⅱ）→動眼神経（Ⅲ）','動眼神経（Ⅲ）→視神経（Ⅱ）','三叉神経（Ⅴ）→顔面神経（Ⅶ）'],a:1,e:'対光反射：光の刺激→視神経（Ⅱ）が求心路→中脳→動眼神経（Ⅲ）が遠心路→瞳孔括約筋→縮瞳。直接・間接対光反射の両方を確認する。'},
+  {id:'n107',unit:'u01',cat:'神経系の構造',q:'交感神経が興奮したときの反応として正しいのはどれか。',c:['瞳孔縮小','心拍数減少','血圧低下','瞳孔散大'],a:3,e:'交感神経興奮（闘争・逃走反応）：瞳孔散大・心拍数増加・血圧上昇・気管支拡張・消化管運動抑制・皮膚血管収縮・汗腺分泌増加。副交感神経はこれと逆の作用。'},
+  {id:'n108',unit:'u01',cat:'神経系の構造',q:'脊髄は成人ではどの高さで終わるか。',c:['第10胸椎（T10）の高さ','第12胸椎（T12）の高さ','第1〜2腰椎（L1-2）の高さ','第5腰椎（L5）の高さ'],a:2,e:'脊髄は延髄の下から始まり、成人では第1〜2腰椎の高さで終わり馬尾となる。腰椎穿刺はL3-4またはL4-5間（馬尾レベル）で行い、脊髄を傷つけないようにする。'},
+  {id:'n109',unit:'u01',cat:'神経系の構造',q:'顔面神経（第VII脳神経）が障害されたときの症状はどれか。',c:['視力障害','顔面の感覚障害','顔面麻痺・角膜反射消失','嚥下障害'],a:2,e:'顔面神経は表情筋の運動・涙腺・唾液腺・舌前2/3の味覚を支配する。障害→顔面麻痺（末梢性では顔全体、中枢性では下部のみ）・角膜反射消失・味覚障害。ベル麻痺は末梢性顔面神経麻痺の代表疾患。'},
+  {id:'n110',unit:'u01',cat:'神経系の構造',q:'中枢神経系の組織で神経細胞体が多く集まるのはどれか。',c:['白質','灰白質','髄鞘','神経線維'],a:1,e:'灰白質は神経細胞体が多く集まる部分（大脳皮質・脊髄の中心部）。白質は軸索（神経線維）が多く集まる部分（大脳髄質・脊髄の外側部）。'},
+
+  // ── u02 意識障害・頭蓋内圧亢進 ──
+  {id:'n201',unit:'u02',cat:'意識障害・JCS',q:'JCS（ジャパン・コーマ・スケール）で「普通の呼びかけで容易に開眼する」はどれか。',c:['JCS Ⅰ-1','JCS Ⅱ-10','JCS Ⅱ-20','JCS Ⅲ-100'],a:1,e:'JCS Ⅱ-10＝刺激で覚醒する群の中で「普通の呼びかけで容易に開眼」。Ⅱ-20は「大きな声や体を揺さぶると開眼」、Ⅱ-30は「痛み刺激+呼びかけでかろうじて開眼」。'},
+  {id:'n202',unit:'u02',cat:'意識障害・GCS',q:'GCS（グラスゴー・コーマ・スケール）の最低点と最高点はどれか。',c:['0点〜15点','1点〜15点','3点〜15点','3点〜12点'],a:2,e:'GCSは開眼（E:1〜4）＋言語（V:1〜5）＋運動（M:1〜6）の合計3〜15点。JCSと異なりGCSは点数が低いほど重症。3点が最も重篤な状態。'},
+  {id:'n203',unit:'u02',cat:'意識障害・JCS',q:'JCSとGCSの違いで正しいのはどれか。',c:['JCSは点数が低いほど重症','GCSは点数が高いほど重症','JCSは点数が高いほど重症・GCSは点数が低いほど重症','両方とも点数が高いほど重症'],a:2,e:'JCS：点数が高いほど重症（300が最重症）。GCS：点数が低いほど重症（3点が最重症、15点が正常）。方向性が逆なので混同に注意。'},
+  {id:'n204',unit:'u02',cat:'頭蓋内圧亢進',q:'頭蓋内圧亢進の三徴候はどれか。',c:['発熱・頭痛・嘔吐','頭痛・悪心嘔吐・うっ血乳頭','意識障害・片麻痺・失語','頭痛・項部硬直・羞明'],a:1,e:'頭蓋内圧亢進の三徴候は①頭痛（特に起床時）②悪心・嘔吐③うっ血乳頭。進行すると外転神経麻痺による複視・意識障害が続く。項部硬直・羞明は髄膜刺激症状。'},
+  {id:'n205',unit:'u02',cat:'頭蓋内圧亢進',q:'頭蓋内圧亢進患者の看護体位として適切なのはどれか。',c:['仰臥位（水平位）','頭部30度挙上（セミファウラー位）','トレンデレンブルグ体位（頭低位）','腹臥位'],a:1,e:'頭部30度挙上（セミファウラー位）→心臓への静脈還流が増加→頭蓋内の血液量が減少→頭蓋内圧が低下する。頭低位は頭蓋内圧をさらに上昇させるため禁忌。'},
+  {id:'n206',unit:'u02',cat:'頭蓋内圧亢進',q:'急性硬膜外血腫の特徴として正しいのはどれか。',c:['受傷直後から意識障害が持続する','受傷後に意識清明期があり、その後急激に意識障害が出現する','三日月型のCT所見を示す','アルコール多飲者・高齢者に多い'],a:1,e:'急性硬膜外血腫：中硬膜動脈の断裂→血腫形成。意識清明期（lucid interval）があり、その後急激な意識悪化が特徴。CT所見は凸レンズ型高吸収域。三日月型はI急性硬膜下血腫。'},
+  {id:'n207',unit:'u02',cat:'頭蓋内圧亢進',q:'慢性硬膜下血腫に最も多くみられる患者の特徴はどれか。',c:['若年女性','乳幼児','高齢者・アルコール多飲者','スポーツ選手'],a:2,e:'慢性硬膜下血腫は軽微な頭部外傷後3週間以上（多くは2〜3か月後）に発症。高齢者・アルコール多飲者・男性に多い。脳萎縮があると症状が出にくい。診断後は穿頭・洗浄術で劇的に改善することが多い。'},
+  {id:'n208',unit:'u02',cat:'頭蓋内圧亢進',q:'腰椎穿刺が禁忌となるのはどれか。',c:['髄膜炎の診断','くも膜下出血の診断','頭蓋内圧亢進（脳ヘルニアのリスク）','ギラン・バレー症候群の診断'],a:2,e:'腰椎穿刺の禁忌：①頭蓋内圧亢進時（急激な髄液流出→脳ヘルニアの危険）②背部の局所感染③出血傾向。髄膜炎・くも膜下出血・ギラン・バレー症候群の診断には腰椎穿刺が有用。'},
+
+  // ── u03 高次脳機能障害 ──
+  {id:'n301',unit:'u03',cat:'高次脳機能障害',q:'ブローカ失語の特徴として正しいのはどれか。',c:['発話は流暢だが理解が障害される','発話は非流暢だが言語理解は比較的保たれる','読む・書く・話す・聞くすべてが障害される','記憶障害が主症状で言語は保たれる'],a:1,e:'ブローカ失語（運動性失語）：前頭葉ブローカ野の障害。発話が非流暢（電文体・助詞省略）、言語理解は比較的保たれる。ウェルニッケ失語は側頭葉の障害で発話は流暢だが理解が障害される（逆）。'},
+  {id:'n302',unit:'u03',cat:'高次脳機能障害',q:'ウェルニッケ失語患者への看護として適切なのはどれか。',c:['「はい/いいえ」で答えられる閉じた質問を使う','短文・単語・イラスト・ジェスチャーを活用する','大きな声でゆっくり繰り返す','文字を書いて伝える'],a:1,e:'ウェルニッケ失語は言語理解が障害されるため、短文・単語・イラスト・ジェスチャーを組み合わせて理解を助ける。「はい/いいえ」で答えられる閉じた質問はブローカ失語に有効な対応。'},
+  {id:'n303',unit:'u03',cat:'高次脳機能障害',q:'半側空間無視の患者でよくみられる行動はどれか。',c:['食事の右側だけ残す','食事の左側だけ残す','食事の中央だけ残す','食事を全く食べない'],a:1,e:'半側空間無視は劣位半球（多くは右脳）の頭頂葉障害で、反対側（左側）の空間を無視する。左側の食事を残す・左方向にぶつかる・左側の整容をしない等がみられる。'},
+  {id:'n304',unit:'u03',cat:'高次脳機能障害',q:'着衣失行の患者への看護で適切なのはどれか。',c:['着替えを全て介助する','服の前後や左右を示す目印をつけて自分で着られるよう工夫する','言葉で細かく指示しながら着替えさせる','一度に複数の動作を同時に指示する'],a:1,e:'着衣失行は麻痺がないのに服を正しく着られない状態。看護：目印をつける（色・タグ）、手を添えて一動作ずつ誘導、一度に複数の指示をしない（遂行機能障害にも配慮）、家族への説明も重要。'},
+  {id:'n305',unit:'u03',cat:'高次脳機能障害',q:'バビンスキー徴候が陽性の場合に示唆される障害はどれか。',c:['下位運動ニューロンの障害','上位運動ニューロン（錐体路）の障害','小脳の障害','末梢神経の障害'],a:1,e:'バビンスキー徴候は錐体路（上位運動ニューロン）の障害で出現する病的反射。新生児では正常（原始反射）。成人での陽性は大脳皮質〜脊髄の上位運動ニューロン障害を示す（脳梗塞・脳出血など）。'},
+
+  // ── u04 脳血管疾患 ──
+  {id:'n401',unit:'u04',cat:'脳血管疾患',q:'くも膜下出血の最も特徴的な症状はどれか。',c:['緩徐に進行する頭痛','今まで経験したことのない突然の激しい頭痛','片麻痺の出現','徐々に悪化する意識障害'],a:1,e:'くも膜下出血（動脈瘤破裂が80%以上）の特徴：「今まで経験したことのない激しい頭痛（thunderclap headache）」が突然出現。悪心・嘔吐・意識障害を伴う。麻痺は比較的少ない。'},
+  {id:'n402',unit:'u04',cat:'脳血管疾患',q:'脳梗塞に対するrt-PA（血栓溶解療法）が適応となる発症からの時間はどれか。',c:['発症後1時間以内','発症後4.5時間以内','発症後12時間以内','発症後24時間以内'],a:1,e:'rt-PA（アルテプラーゼ）の適応は発症後4.5時間以内。時間が経つほど出血性合併症のリスクが上がるため、「Time is Brain」—早期治療が重要。適応除外あり（出血傾向・血圧高値等）。'},
+  {id:'n403',unit:'u04',cat:'脳血管疾患',q:'脳出血の最も多い原因はどれか。',c:['脳動脈瘤の破裂','コントロール不良の高血圧','心臓からの血栓塞栓','頭部外傷'],a:1,e:'脳出血の原因の多くはコントロール不良な高血圧による細い動脈（穿通枝）の壊死・破裂。最多は被殻出血（35%）。最も予後不良は脳幹出血（多くが橋出血）。加齢・飲酒・喫煙・糖尿病も関連。'},
+  {id:'n404',unit:'u04',cat:'脳血管疾患',q:'くも膜下出血で最も危険な合併症はどれか。',c:['脳梗塞','再出血','正常圧水頭症','脳血管攣縮'],a:1,e:'再出血は発症後24時間以内が最も危険。初回出血後7〜14日以内に起こりやすく、繰り返すたびに死亡率が上昇する。そのため絶対安静・降圧療法・遮光が必要。クリッピング術やコイル塞栓術で予防する。'},
+  {id:'n405',unit:'u04',cat:'脳血管疾患',q:'脳卒中急性期の看護で正しいのはどれか。',c:['頭部を低くする（頭低位）','発症後はリハビリを開始せず安静を保つ','水平位〜頭部30度挙上で管理する','高カロリーの経口摂取を早期に開始する'],a:2,e:'脳卒中急性期：水平位〜頭部30度挙上。頭低位は頭蓋内圧を上昇させ禁忌。早期リハビリ（立位→歩行訓練→摂食・嚥下訓練）が廃用症候群予防に重要。食事は嚥下評価後に流動食から開始。'},
+  {id:'n406',unit:'u04',cat:'脳血管疾患',q:'一過性脳虚血発作（TIA）について正しいのはどれか。',c:['症状は72時間以内に消失する','症状は24時間以内に消失する','永久的な神経症状を残す','脳梗塞への移行リスクはほとんどない'],a:1,e:'TIA（transient ischemic attack）：虚血による神経症状が24時間以内に完全に消失するもの。TIA後48時間以内に脳梗塞へ移行することが多いため緊急治療が必要。抗血小板薬・抗凝固薬を速やかに開始。'},
+  {id:'n407',unit:'u04',cat:'脳血管疾患',q:'くも膜下出血の髄膜刺激症状として正しいのはどれか。',c:['バビンスキー徴候陽性','項部硬直・ケルニッヒ徴候・ブルジンスキー徴候','除皮質硬直・除脳硬直','対光反射消失'],a:1,e:'髄膜刺激症状：①項部硬直（頭部前屈制限）②ケルニッヒ徴候（仰臥位で膝を135度以上伸展できない）③ブルジンスキー徴候（頭部前屈で股関節・膝関節が自動的に屈曲）④羞明・眼球圧痛。'},
+
+  // ── u05 認知症 ──
+  {id:'n501',unit:'u05',cat:'認知症',q:'アルツハイマー型認知症の最も特徴的な初期症状はどれか。',c:['幻視','近時記憶障害（新しいことが覚えられない）','人格変化・脱抑制','歩行障害'],a:1,e:'アルツハイマー型認知症の初期は近時記憶障害（新しいことが覚えられない）が特徴。遠隔記憶（昔のこと）は比較的保たれる。幻視はレビー小体型認知症の特徴。人格変化は前頭側頭型認知症。'},
+  {id:'n502',unit:'u05',cat:'認知症',q:'レビー小体型認知症に特徴的な症状はどれか。',c:['近時記憶障害・物盗られ妄想','幻視・パーキンソン症状・認知機能の変動','段階状の進行・局所神経徴候','人格変化・社会的逸脱行動'],a:1,e:'レビー小体型認知症の三大特徴：①幻視（リアルな幻が見える）②パーキンソン症状（動作緩慢・転倒）③認知機能の変動（日によって差がある）。大脳皮質などにレビー小体が広く存在。'},
+  {id:'n503',unit:'u05',cat:'認知症',q:'HDS-R（長谷川式認知症スケール）で認知症の疑いとされる点数はどれか。',c:['25点以下','23点以下','20点以下','15点以下'],a:2,e:'HDS-Rは30点満点。20点以下で認知機能低下（認知症の疑い）と判断。MMSEも30点満点だが23点以下で認知症の疑い（基準が異なる）。どちらも満点が30点という共通点を覚えておく。'},
+  {id:'n504',unit:'u05',cat:'認知症',q:'認知症患者への看護で「物盗られ妄想」が見られたとき適切な対応はどれか。',c:['「そんなことはありません」とはっきり否定する','盗んだと言われた人が謝る','一緒に探すなどして患者が納得できるよう対応する','精神科への入院を勧める'],a:2,e:'物盗られ妄想への対応：むやみに否定・訂正せず、一緒に探す・確認する等で患者が納得できるよう対応する。「盗んでいない」と強く否定すると興奮が増す。認知症ケアの基本は「否定しない・強制しない・急がせない」。'},
+  {id:'n505',unit:'u05',cat:'認知症',q:'認知症の中核症状として正しいのはどれか。',c:['徘徊・妄想','記憶障害・見当識障害・失語・失行・失認・遂行機能障害','抑うつ・不眠・興奮','攻撃的行動・異食'],a:1,e:'認知症の症状：中核症状（脳機能障害から直接生じる）＝記憶障害・見当識障害・失語・失行・失認・遂行機能障害。BPSD（中核症状に付随する二次的症状）＝妄想・幻覚・徘徊・攻撃的行動・不眠・うつ等。'},
+  {id:'n506',unit:'u05',cat:'認知症',q:'認知症患者が徘徊しようとしている。最初に行う対応として適切なのはどれか。',c:['強制的に部屋に連れ戻す','共感的・受容的態度で声をかけ、本人の思いを確認する','鍵をかけて出られないようにする','家族へすぐに連絡する'],a:1,e:'徘徊への対応：本人の思い・気持ちを理解しようとする姿勢が大切。共感的・受容的態度で声をかけ、安心感を与える。一緒にしばらく歩くことも有効。強制は怒り・興奮を招く。'},
+
+  // ── u06 パーキンソン病・ALS ──
+  {id:'n601',unit:'u06',cat:'パーキンソン病',q:'パーキンソン病の四大症状として正しい組み合わせはどれか。',c:['振戦・痙性麻痺・失語・失行','安静時振戦・無動・筋強剛・姿勢保持障害','意識障害・頭痛・嘔吐・複視','記憶障害・見当識障害・失語・失行'],a:1,e:'パーキンソン病の三大症状は安静時振戦・無動・筋強剛（固縮）。これに姿勢保持障害を加えて四大症状という。原因は中脳黒質のドパミン産生細胞の変性脱落によるドパミン不足。'},
+  {id:'n602',unit:'u06',cat:'パーキンソン病',q:'パーキンソン病患者のすくみ足に対する看護で有効な方法はどれか。',c:['両足をそろえて小さな歩幅で歩くよう指導する','床に視覚的目印（テープ等）をつけてまたぐように歩く','車椅子での移動に変更する','歩行は家族が介助して一人では歩かないようにする'],a:1,e:'すくみ足の対策：①視覚的工夫（床に目印・横断歩道の白線をまたぐ）②聴覚的工夫（メトロノームのリズム・音楽に合わせて歩く）。足踏みをしてから歩き出すことも有効。'},
+  {id:'n603',unit:'u06',cat:'パーキンソン病',q:'パーキンソン病の薬物療法で最も基本的な薬剤はどれか。',c:['L-ドパ（レボドパ）','アセチルコリン製剤','ドパミン拮抗薬','コルチコステロイド'],a:0,e:'L-ドパ（レボドパ）はパーキンソン病の最も基本的な薬。脳内でドパミンに変換されドパミン不足を補う。長期服用でwearing off現象・on-off現象・ジスキネジアが出現する可能性あり。'},
+  {id:'n604',unit:'u06',cat:'パーキンソン病',q:'パーキンソン病患者への服薬指導で最も重要な内容はどれか。',c:['症状が軽い日は服薬を中止してよい','薬を突然中止すると悪性症候群のリスクがある','食後に必ず服用する','副作用があれば自己判断で減量してよい'],a:1,e:'L-ドパを突然中止・減量すると悪性症候群（高熱・意識障害・高度筋強直・自律神経障害）が出現することがある。医師の指示なく中止しないよう服薬指導が重要。'},
+  {id:'n605',unit:'u06',cat:'ALS',q:'筋萎縮性側索硬化症（ALS）に通常みられない症状（陰性症状）はどれか。',c:['構音障害','嚥下障害','感覚障害','筋力低下'],a:2,e:'ALSの陰性症状（ALS一般ではみられない）：感覚障害・膀胱直腸障害・眼球運動障害・褥瘡。意識は清明で感覚も保たれるため、重度の運動麻痺があっても本人は苦しさを感じている。コミュニケーション手段の確保が重要。'},
+  {id:'n606',unit:'u06',cat:'ALS',q:'ALS患者の看護で最も重要なのはどれか。',c:['筋力増強のための積極的な運動療法','コミュニケーション手段の確保と呼吸管理','高カロリー食の経口摂取','精神的サポートのみ行う'],a:1,e:'ALSは進行性で根治的治療なし。看護の柱：①コミュニケーション手段確保（瞬き・文字板・意思伝達装置）②呼吸管理（吸引器常備・人工呼吸器）③誤嚥予防（食事は誤嚥に注意・少量ずつ）④身体的・精神的サポート。'},
+  {id:'n607',unit:'u06',cat:'重症筋無力症',q:'重症筋無力症の特徴的な症状はどれか。',c:['安静時に症状が強く動くと改善する','朝に症状が強く夕方に改善する','動くと症状が増悪し休むと改善する日内変動がある','一定の強さで筋力低下が持続する'],a:2,e:'重症筋無力症：神経筋接合部のアセチルコリン受容体への自己抗体が原因。易疲労性（動くと増悪・休むと回復）と日内変動（朝は症状が軽く夕方に増悪）が特徴。眼瞼下垂・複視が初発症状として多い。'},,
+
+  // ── 過去問ベース追加問題 ──
+
+  // u01 神経系の構造
+  {id:'n111',unit:'u01',cat:'神経系の構造',
+   q:'脳神経のうち感覚神経のみで構成されるのはどれか。',
+   c:['動眼神経（Ⅲ）','三叉神経（Ⅴ）','顔面神経（Ⅶ）','視神経（Ⅱ）'],a:3,
+   e:'視神経（Ⅱ）は感覚神経のみ（視覚）。動眼神経は運動神経。三叉神経・顔面神経は混合神経（感覚+運動）。脳神経12対のうち純感覚神経：嗅神経（Ⅰ）・視神経（Ⅱ）・内耳神経（Ⅷ）。'},
+  {id:'n112',unit:'u01',cat:'神経系の構造',
+   q:'眼球運動を行う脳神経はどれか。',
+   c:['視神経（Ⅱ）','外転神経（Ⅵ）','顔面神経（Ⅶ）','三叉神経（Ⅴ）'],a:1,
+   e:'眼球運動に関わる脳神経：動眼神経（Ⅲ）・滑車神経（Ⅳ）・外転神経（Ⅵ）の3つ。外転神経は外側直筋を支配し眼球を外転させる。外転神経麻痺→内斜視・複視。'},
+  {id:'n113',unit:'u01',cat:'神経系の構造',
+   q:'迷走神経（第X脳神経）の特徴として正しいのはどれか。',
+   c:['純粋な運動神経である','副交感神経線維を含む','顔面の表情筋を支配する','舌前2/3の味覚を担う'],a:1,
+   e:'迷走神経は副交感神経線維を含む混合神経で、胸腹部臓器（心臓・肺・消化管）の内臓感覚・運動を支配する。嗄声（反回神経麻痺）・嚥下障害・軟口蓋麻痺が障害時の症状。顔面表情筋はⅦ（顔面神経）、舌前2/3味覚もⅦ。'},
+  {id:'n114',unit:'u01',cat:'神経系の構造',
+   q:'副交感神経を含む脳神経の組み合わせで正しいのはどれか。',
+   c:['三叉神経と内耳神経','動眼神経と迷走神経','顔面神経と舌下神経','外転神経と滑車神経'],a:1,
+   e:'副交感神経を含む脳神経：動眼神経（Ⅲ）→瞳孔括約筋・毛様体筋、顔面神経（Ⅶ）→涙腺・唾液腺、舌咽神経（Ⅸ）→耳下腺、迷走神経（Ⅹ）→胸腹部臓器。動眼神経と迷走神経が最重要。'},
+  {id:'n115',unit:'u01',cat:'神経系の構造',
+   q:'自律神経の最高中枢はどこか。',
+   c:['大脳皮質','視床','視床下部','小脳'],a:2,
+   e:'自律神経の最高中枢は視床下部。体温・体液・摂食・性行動などの本能行動も統合する。交感神経の節前線維はコリン作動性（アセチルコリン放出）、節後線維はアドレナリン作動性（ノルアドレナリン）。副交感神経の節前・節後線維はともにコリン作動性。'},
+  {id:'n116',unit:'u01',cat:'神経系の構造',
+   q:'交感神経の節前線維が放出する神経伝達物質はどれか。',
+   c:['ノルアドレナリン','ドパミン','アセチルコリン','セロトニン'],a:2,
+   e:'交感・副交感ともに節前線維はアセチルコリン（コリン作動性）を放出する。節後線維では：交感神経→ノルアドレナリン（アドレナリン作動性）、副交感神経→アセチルコリン（コリン作動性）。この区別は国試頻出。'},
+  {id:'n117',unit:'u01',cat:'神経系の構造',
+   q:'散瞳が起こる条件として正しいのはどれか。',
+   c:['副交感神経が興奮する','暗い場所にいる','近くのものを見る','対光反射が正常に機能する'],a:1,
+   e:'散瞳（瞳孔散大）：暗い場所・交感神経興奮時に起こる。縮瞳（瞳孔縮小）：明るい場所・近見反応・副交感神経興奮・対光反射陽性時。動眼神経（Ⅲ）麻痺→散瞳（瞳孔括約筋の麻痺）。'},
+
+  // u02 意識障害・頭蓋内圧亢進
+  {id:'n211',unit:'u02',cat:'意識障害',
+   q:'頭蓋内圧亢進の症状として正しいのはどれか。',
+   c:['頻脈','下痢','噴出性嘔吐（前駆なしの突然の嘔吐）','低血圧'],a:2,
+   e:'頭蓋内圧亢進の三徴候：頭痛・悪心嘔吐・うっ血乳頭。嘔吐は「噴出性」（前駆なしに突然噴出する）が特徴的。クッシング現象：血圧上昇＋徐脈（頻脈ではない）。頭蓋内圧亢進では低血圧ではなく血圧上昇が起こる。'},
+  {id:'n212',unit:'u02',cat:'意識障害',
+   q:'正常な成人の脳脊髄液について正しいのはどれか。',
+   c:['弱酸性である','糖が含まれる','タンパク質は含まれない','第4脳室の脈絡叢のみで産生される'],a:1,
+   e:'脳脊髄液（CSF）：無色透明・弱アルカリ性・糖を含む（血糖値の約1/2〜2/3）・タンパク質も少量含む・臥位で150〜200mmH₂O（基準値）。主に側脳室・第3・第4脳室の脈絡叢で産生。髄膜炎では白血球増加・タンパク増加・糖低下がみられる。'},
+  {id:'n213',unit:'u02',cat:'意識障害',
+   q:'腰椎穿刺時の体位で適切なのはどれか。',
+   c:['仰臥位で頸部を前屈させる','側臥位で背中を丸め膝を抱え込む','腹臥位で両脚を伸展させる','座位で前屈する'],a:1,
+   e:'腰椎穿刺の体位：側臥位で背中を丸め（亀背位）、膝をできるだけ胸に引き寄せる→椎間腔が広がり穿刺しやすくなる。穿刺部位はヤコビー線を参考にL3-4またはL4-5間。頭蓋内圧亢進時は禁忌（脳ヘルニアのリスク）。'},
+
+  // u03 高次脳機能障害
+  {id:'n311',unit:'u03',cat:'脳神経系の検査',
+   q:'脳脊髄液中で髄膜炎を示す所見として正しいのはどれか。',
+   c:['白血球数の減少','糖濃度の上昇','タンパク質の増加','圧の低下'],a:2,
+   e:'髄膜炎の髄液所見：白血球増加（細菌性→好中球主体・ウイルス性→リンパ球主体）・タンパク増加・糖低下（細菌が糖を消費）。正常髄液：無色透明・糖60〜70mg/dL（血糖の1/2〜2/3）・タンパク15〜45mg/dL。'},
+  {id:'n312',unit:'u03',cat:'高次脳機能障害',
+   q:'物体の位置や形状を認識する感覚（深部感覚）が障害される部位はどれか。',
+   c:['小脳','前頭葉','頭頂葉（体性感覚野）','後頭葉'],a:2,
+   e:'深部感覚（位置覚・振動覚・運動覚）は頭頂葉の体性感覚野（中心後回）で処理される。表在感覚（触覚・痛覚・温度覚）も同様。後頭葉は視覚野。前頭葉は運動野。小脳は協調運動・平衡感覚。'},
+
+  // u04 脳血管疾患
+  {id:'n411',unit:'u04',cat:'脳血管疾患',
+   q:'脳塞栓症（脳梗塞の病型）の原因として最も多いのはどれか。',
+   c:['高血圧症','心房細動','糖尿病','脂質異常症'],a:1,
+   e:'脳塞栓症は心臓内（主に左心房）で形成された血栓が脳動脈に飛んで閉塞する。原因として心房細動が最多（心房内の血液うっ滞→血栓形成）。その他：感染性心内膜炎・心筋梗塞後の壁在血栓など。抗凝固療法（ワルファリン・DOAC）で予防。'},
+  {id:'n412',unit:'u04',cat:'脳血管疾患',
+   q:'脳血管疾患の危険因子として正しいのはどれか。',
+   c:['高血圧','貧血','骨粗鬆症','逆流性食道炎'],a:0,
+   e:'脳血管疾患（脳卒中）の危険因子：高血圧★・糖尿病・脂質異常症・心房細動・喫煙・肥満・過度の飲酒。高血圧は脳出血・脳梗塞ともに最大の危険因子。血圧コントロールが最重要の予防策（原則140/90mmHg未満）。'},
+  {id:'n413',unit:'u04',cat:'脳血管疾患',
+   q:'脳出血患者で左片麻痺がある場合の退院に向けた家屋改修で適切なのはどれか。',
+   c:['階段には右側（患側）に手すりを設置する','浴室の扉は内開きにする','玄関の段差にスロープを設置する','トイレの便座を低くする'],a:2,
+   e:'片麻痺患者の家屋改修：①スロープ設置（段差解消）②手すりは健側に設置（左麻痺なら右側に手すり）③浴室扉は外開きまたは引き戸（倒れたとき内開きだと救助困難）④便座は高めに（立ち上がりやすい）。健側で体を支えるため手すりは健側。'},
+  {id:'n414',unit:'u04',cat:'脳血管疾患',
+   q:'片麻痺患者の車椅子への移乗介助で正しいのはどれか。',
+   c:['患側を車椅子に近づけて移乗する','健側を車椅子に近づけて移乗する','移乗時に患側の膝を固定する','健側の肘関節を固定する'],a:1,
+   e:'片麻痺患者の移乗：健側を車椅子（またはベッド）に近づけ、健側の力を使って立ち上がり方向転換する。患側を近づけると健側で体を支えられない。歩行時は患側の膝が崩れやすいため膝関節を支持することがある（固定ではなく支持）。'},
+
+  // u05 認知症
+  {id:'n511',unit:'u05',cat:'認知症',
+   q:'正常圧水頭症の三徴候として正しいのはどれか。',
+   c:['頭痛・嘔吐・うっ血乳頭','記憶障害・歩行障害・尿失禁','失語・失行・失認','振戦・無動・筋強剛'],a:1,
+   e:'正常圧水頭症（NPH）の三徴候：①記憶障害②歩行障害（小刻み歩行）③尿失禁。頭部CTで脳室拡大が認められる。治療：脳室腹腔シャント（V-Pシャント）で劇的に改善することがある。くも膜下出血・髄膜炎後に続発することも。'},
+  {id:'n512',unit:'u05',cat:'認知症',
+   q:'認知症患者への服薬管理で適切なのはどれか。',
+   c:['複数の薬を1つの箱にまとめる','薬剤の形状を変更する','内服薬を一包化する','訪問看護師の訪問時のみ内服する'],a:2,
+   e:'認知症患者の服薬管理：一包化（1回分ずつまとめてパッケージ化）が最も有効。飲み忘れ・二重服用の防止になる。お薬カレンダーの活用も有効。1つの箱にまとめると逆に混乱しやすい。形状変更は嚥下障害がある場合に検討。'},
+
+  // u06 パーキンソン病・ALS
+  {id:'n611',unit:'u06',cat:'パーキンソン病',
+   q:'パーキンソン病患者の典型的な姿勢の特徴はどれか。',
+   c:['後屈位（後ろにのけぞる）','前屈位（前かがみ）','側屈位（横に傾く）','正常肢位（まっすぐ）'],a:1,
+   e:'パーキンソン病の典型的姿勢：前屈位（前かがみ）・小刻み歩行・加速歩行（前方突進）・腕振りの減少。すくみ足（歩き始めに足が出ない）も特徴的。姿勢保持障害→後方へ転倒しやすい（重心が後方にある）。'},
+  {id:'n612',unit:'u06',cat:'ALS',
+   q:'筋萎縮性側索硬化症（ALS）の身体所見でみられるのはどれか。',
+   c:['感覚障害','眼球運動障害','膀胱直腸障害','深部腱反射亢進（上位運動ニューロン障害による）'],a:3,
+   e:'ALSは上位+下位運動ニューロンの同時障害。上位運動ニューロン障害所見：深部腱反射亢進・痙性麻痺・病的反射（バビンスキー陽性）。下位運動ニューロン障害所見：筋萎縮・筋線維束収縮（fasciculation）・筋力低下・腱反射減弱。感覚障害・眼球運動障害・膀胱直腸障害はみられない（陰性症状）。'},
+  {id:'n613',unit:'u06',cat:'重症筋無力症',
+   q:'重症筋無力症の病態として正しいのはどれか。',
+   c:['筋肉自体に炎症が起きる','神経筋接合部のアセチルコリン受容体への自己抗体が産生される','中脳の黒質でドパミンが不足する','脊髄の上位・下位運動ニューロンが変性する'],a:1,
+   e:'重症筋無力症（MG）：神経筋接合部のアセチルコリン受容体（AChR）に対する自己抗体→シナプス後膜での刺激伝達障害→筋力低下。自己免疫疾患。胸腺腫・甲状腺疾患を合併しやすい。テンシロン試験で症状が改善すれば陽性。'},
+  {id:'n614',unit:'u06',cat:'ALS',
+   q:'ギラン・バレー症候群の特徴として正しいのはどれか。',
+   c:['遺伝性疾患である','筋肉に病因がある','症状に日内変動がある','抗ガングリオシド抗体が出現する'],a:3,
+   e:'ギラン・バレー症候群：感染（主に消化器・呼吸器）後に末梢神経の鞘（ミエリン）への自己免疫反応が起こる。抗ガングリオシド抗体（抗GQ1b抗体等）が出現する。四肢の弛緩性麻痺・腱反射低下・消失。日内変動はみられない（重症筋無力症の特徴）。'},
+
+];
+
+// ═══════════════ STATE ═══════════════
+const STATE = {
+  unitRank:{},unitDone:{},unitScore:{},reviewList:[],
+  save(){localStorage.setItem('gamba_noukei',JSON.stringify({
+    unitRank:this.unitRank,unitDone:this.unitDone,unitScore:this.unitScore,reviewList:this.reviewList
+  }));},
+  load(){
+    try{
+      const d=JSON.parse(localStorage.getItem('gamba_noukei')||'{}');
+      this.unitRank=d.unitRank||{};this.unitDone=d.unitDone||{};
+      this.unitScore=d.unitScore||{};this.reviewList=d.reviewList||[];
+    }catch(e){}
+  },
+  addReview(qid){if(!this.reviewList.find(r=>r.qid===qid))this.reviewList.push({qid,addedAt:Date.now()});this.save();},
+  clearReview(qid){this.reviewList=this.reviewList.filter(r=>r.qid!==qid);this.save();},
+  getActiveReview(){return this.reviewList;}
+};
+STATE.load();
+
+// ═══════════════ NAV ═══════════════
+function nav(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const idx={'home':0,'study':1,'quiz':2}[p];
+  if(idx!==undefined) document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.opacity='1';
+  setTimeout(()=>{t.style.opacity='0';},2000);
+}
+
+function confettiPop(big){
+  if(typeof confetti!=='undefined'){
+    confetti({particleCount:big?120:40,spread:big?160:60,origin:{y:.6}});
+  }
+}
+
+// ═══════════════ HOME ═══════════════
+function renderHome(){renderSummary();renderGrid();}
+
+function renderSummary(){
+  const total=UNITS.length;
+  const done=Object.values(STATE.unitDone).filter(Boolean).length;
+  const rankA=Object.values(STATE.unitRank).filter(r=>r==='A').length;
+  const rankC=Object.values(STATE.unitRank).filter(r=>r==='C').length;
+  const rev=STATE.getActiveReview().length;
+  document.getElementById('prog-summary').innerHTML=`
+    <div class="prog-card"><div class="prog-num" style="color:var(--ac3)">${done}/${total}</div><div class="prog-label">完了単元</div></div>
+    <div class="prog-card"><div class="prog-num" style="color:var(--rankA)">${rankA}</div><div class="prog-label">A（確認済み）</div></div>
+    <div class="prog-card"><div class="prog-num" style="color:var(--rankC)">${rankC}</div><div class="prog-label">C（苦手）</div></div>
+    <div class="prog-card"><div class="prog-num" style="color:var(--ac2)">${rev}</div><div class="prog-label">復習待ち</div></div>
+  `;
+
+  // カバー率テーブル（静的）
+  const QB={u01:12,u02:10,u03:8,u04:12,u05:10,u06:10};
+  function buildCoverTable(){
+    var rows='';
+    for(var i=0;i<UNITS.length;i++){
+      var u=UNITS[i];
+      var myQ=QUESTIONS.filter(function(q){return q.unit===u.id;}).length;
+      var qbQ=QB[u.id]||1;
+      var pct=Math.min(100,Math.round(myQ/qbQ*100));
+      var color=pct>=100?"#22c55e":pct>=80?"#f59e0b":"#ef4444";
+      rows+="<tr style=\"border-bottom:1px solid var(--bd);\">";
+      rows+="<td style=\"padding:6px 8px;font-size:13px;color:var(--tx);\">"+u.icon+" "+u.name+"</td>";
+      rows+="<td style=\"padding:6px 8px;font-size:13px;color:var(--tx);text-align:center;\">"+myQ+"問</td>";
+      rows+="<td style=\"padding:6px 8px;font-size:12px;color:var(--txd);text-align:center;\">QB約"+qbQ+"問</td>";
+      rows+="<td style=\"padding:6px 8px;min-width:100px;\">";
+      rows+="<div style=\"height:5px;background:var(--bd2);border-radius:2px;margin-bottom:3px;overflow:hidden;\">";
+      rows+="<div style=\"width:"+pct+"%;height:100%;background:"+color+";border-radius:2px;\"></div></div>";
+      rows+="<span style=\"font-size:12px;color:"+color+";font-weight:700;\">"+pct+"%</span></td></tr>";
+    }
+    var html="<div style=\"font-size:11px;color:var(--txd);margin-bottom:8px;letter-spacing:1px;\">国試カバー率 — 本プログラムの問題数 ÷ QB脳・神経系収録数（過去10回分）</div>";
+    html+="<table style=\"width:100%;border-collapse:collapse;\">";
+    html+="<tr style=\"border-bottom:2px solid var(--bd);\">";
+    html+="<th style=\"padding:4px 8px;font-size:10px;color:var(--txd);text-align:left;\">単元</th>";
+    html+="<th style=\"padding:4px 8px;font-size:10px;color:var(--txd);text-align:center;\">本プログラム</th>";
+    html+="<th style=\"padding:4px 8px;font-size:10px;color:var(--txd);text-align:center;\">QB収録数</th>";
+    html+="<th style=\"padding:4px 8px;font-size:10px;color:var(--txd);\">カバー率</th></tr>";
+    html+=rows;
+    html+="</table><div style=\"font-size:10px;color:var(--txd);margin-top:8px;\">※QB収録数は過去10回分の脳・神経系過去問をもとにした目安です</div>";
+    return html;
+  }
+  document.getElementById('cover-table').innerHTML=buildCoverTable();
+}
+
+function renderGrid(){
+  const grid=document.getElementById('unit-grid');
+  grid.innerHTML='';
+  UNITS.forEach(u=>{
+    const qCnt=QUESTIONS.filter(q=>q.unit===u.id).length;
+    const rank=STATE.unitRank[u.id]||'';
+    const card=document.createElement('div');
+    card.className='unit-card'+(rank?' rank-'+rank:'');
+    card.innerHTML=`
+      <div class="unit-icon">${u.icon}</div>
+      <div class="unit-name">${u.name}</div>
+      <div class="unit-desc">${u.desc}</div>
+      <div class="unit-meta">
+        <span class="q-count">${qCnt}問</span>
+        <button class="rank-btn${rank==='A'?' sel A':''}" onclick="event.stopPropagation();setRank('${u.id}','A',this)">A</button>
+        <button class="rank-btn${rank==='B'?' sel B':''}" onclick="event.stopPropagation();setRank('${u.id}','B',this)">B</button>
+        <button class="rank-btn${rank==='C'?' sel C':''}" onclick="event.stopPropagation();setRank('${u.id}','C',this)">C</button>
+      </div>
+      <div class="done-check">
+        <input type="checkbox" id="done-${u.id}" ${STATE.unitDone[u.id]?'checked':''} onclick="event.stopPropagation();toggleDone('${u.id}',this.checked)">
+        <span>${STATE.unitDone[u.id]?'完了':'未完了'}</span>
+      </div>
+    `;
+    card.addEventListener('click',()=>openUnitDetail(u.id));
+    grid.appendChild(card);
+  });
+}
+
+function openUnitDetail(uid){
+  const ss=STUDY_SECTIONS.filter(s=>s.unitId===uid);
+  if(ss.length>0){
+    renderStudy(uid);
+    nav('study');
+  } else {
+    nav('quiz');
+    startQuiz(uid);
+  }
+}
+
+function setRank(uid,rank,btn){
+  STATE.unitRank[uid]=rank;STATE.save();
+  const card=btn.closest('.unit-card');
+  card.className='unit-card rank-'+rank;
+  card.querySelectorAll('.rank-btn').forEach(b=>{
+    b.className='rank-btn'+(b.textContent===rank?' sel '+rank:'');
+  });
+  renderSummary();
+  toast(rank+'ランクに設定しました');
+}
+
+function toggleDone(uid,checked){
+  STATE.unitDone[uid]=checked;STATE.save();
+  const lbl=document.querySelector(`#done-${uid}`).closest('.done-check').querySelector('span');
+  if(lbl)lbl.textContent=checked?'完了':'未完了';
+  renderSummary();
+  toast(checked?'✅ 完了にしました':'⬜ 未完了に戻しました');
+}
+
+// ═══════════════ STUDY ═══════════════
+function renderStudy(uid){
+  const sections=uid?STUDY_SECTIONS.filter(s=>s.unitId===uid):STUDY_SECTIONS;
+  const stabs=document.getElementById('study-stabs');
+  stabs.innerHTML='';
+  UNITS.forEach(u=>{
+    const ss=STUDY_SECTIONS.filter(s=>s.unitId===u.id);
+    if(ss.length===0)return;
+    const btn=document.createElement('button');
+    btn.className='stab'+(u.id===(uid||UNITS[0].id)?' sa':'');
+    btn.textContent=u.icon+' '+u.name;
+    btn.onclick=()=>{
+      document.querySelectorAll('.stab').forEach(b=>b.classList.remove('sa'));
+      btn.classList.add('sa');
+      renderStudyBody(u.id);
+    };
+    stabs.appendChild(btn);
+  });
+  renderStudyBody(uid||UNITS[0].id);
+}
+
+function renderStudyBody(uid){
+  const sections=STUDY_SECTIONS.filter(s=>s.unitId===uid);
+  const body=document.getElementById('study-body');
+  body.innerHTML='';
+  sections.forEach(s=>{
+    const div=document.createElement('div');
+    div.innerHTML=s.content;
+    body.appendChild(div);
+  });
+  // 演習開始ボタン
+  const qCnt=QUESTIONS.filter(q=>q.unit===uid).length;
+  const btn=document.createElement('button');
+  btn.className='btn btn-primary';
+  btn.style.marginTop='16px';
+  btn.textContent='この単元の演習を始める（'+qCnt+'問）';
+  btn.onclick=()=>{nav('quiz');startQuiz(uid);};
+  body.appendChild(btn);
+}
+
+// ═══════════════ QUIZ ENGINE ═══════════════
+let qPool=[],qIdx=0,qScore=0,qWrong=[],qMode='',qUnitId='';
+let selectedUnits=[];
+
+function showQuizMenu(){
+  document.getElementById('quiz-mode-select').style.display='block';
+  document.getElementById('quiz-area').style.display='none';
+  document.getElementById('quiz-result').style.display='none';
+  document.getElementById('total-q-count').textContent=QUESTIONS.length; // 65問
+}
+
+function showUnitSelect(){
+  const panel=document.getElementById('unit-select-panel');
+  panel.style.display=panel.style.display==='none'?'block':'none';
+  if(panel.style.display==='block'){
+    const list=document.getElementById('unit-select-list');
+    list.innerHTML='';
+    selectedUnits=[];
+    UNITS.forEach(u=>{
+      const btn=document.createElement('button');
+      btn.className='stab';
+      btn.textContent=u.icon+' '+u.name;
+      btn.dataset.uid=u.id;
+      btn.onclick=()=>{
+        btn.classList.toggle('sa');
+        const sel=document.querySelectorAll('#unit-select-list .stab.sa').length;
+        document.getElementById('start-selected-btn').disabled=sel===0;
+      };
+      list.appendChild(btn);
+    });
+  }
+}
+
+function startQuizSelected(){
+  const selected=[...document.querySelectorAll('#unit-select-list .stab.sa')].map(b=>b.dataset.uid);
+  const pool=QUESTIONS.filter(q=>selected.includes(q.unit));
+  if(pool.length===0){toast('問題がありません');return;}
+  qMode='selected';qUnitId=selected.join(',');
+  launchQuiz(pool);
+}
+
+function startQuiz(unitId){
+  if(unitId==='all'){
+    qMode='all';qUnitId='all';
+    launchQuiz([...QUESTIONS].sort(()=>Math.random()-.5));
+  } else {
+    qMode='unit';qUnitId=unitId;
+    const pool=QUESTIONS.filter(q=>q.unit===unitId).sort(()=>Math.random()-.5);
+    if(pool.length===0){toast('この単元にはまだ問題がありません');return;}
+    launchQuiz(pool);
+    nav('quiz');
+  }
+}
+
+function startReviewQuiz(){
+  const active=STATE.getActiveReview();
+  if(active.length===0){toast('復習リストが空です！');return;}
+  const ids=active.map(r=>r.qid);
+  const pool=QUESTIONS.filter(q=>ids.includes(q.id)).sort(()=>Math.random()-.5);
+  qMode='review';qUnitId='review';
+  launchQuiz(pool);
+  nav('quiz');
+}
+
+function launchQuiz(pool){
+  qPool=[...pool];qIdx=0;qScore=0;qWrong=[];
+  document.getElementById('quiz-mode-select').style.display='none';
+  document.getElementById('quiz-area').style.display='block';
+  document.getElementById('quiz-result').style.display='none';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q=qPool[qIdx];
+  const total=qPool.length;
+  document.getElementById('q-num-label').textContent=`${qIdx+1} / ${total}`;
+  document.getElementById('q-unit-label').textContent=UNITS.find(u=>u.id===q.unit)?.name||q.unit;
+  document.getElementById('qprogfill').style.width=`${(qIdx/total)*100}%`;
+  document.getElementById('q-cat-tag').textContent=q.cat;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-exp').classList.remove('show');
+  document.getElementById('q-exp-text').textContent=q.e;
+  document.getElementById('q-next-btn').style.display='none';
+  const ch=document.getElementById('q-choices');
+  ch.innerHTML='';
+  const nums=['①','②','③','④'];
+  q.c.forEach((choice,i)=>{
+    const btn=document.createElement('button');
+    btn.className='choice';
+    btn.innerHTML=`<span class="choice-num">${nums[i]}</span><span>${choice}</span>`;
+    btn.onclick=()=>answer(i,btn);
+    ch.appendChild(btn);
+  });
+}
+
+function answer(i,btn){
+  const q=qPool[qIdx];
+  document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
+  if(i===q.a){
+    btn.classList.add('correct');qScore++;
+    if(qMode==='review')STATE.clearReview(q.id);
+    confettiPop();
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.choice')[q.a].classList.add('correct');
+    qWrong.push(q);STATE.addReview(q.id);
+  }
+  if(!STATE.unitScore[q.unit])STATE.unitScore[q.unit]={correct:0,total:0};
+  STATE.unitScore[q.unit].total++;
+  if(i===q.a)STATE.unitScore[q.unit].correct++;
+  STATE.save();updateReviewBadge();
+  document.getElementById('q-exp').classList.add('show');
+  document.getElementById('q-next-btn').style.display='inline-block';
+}
+
+function nextQuestion(){
+  qIdx++;
+  if(qIdx>=qPool.length)showResult();
+  else renderQuestion();
+}
+
+function endQuiz(){showResult();}
+
+function showResult(){
+  document.getElementById('quiz-area').style.display='none';
+  document.getElementById('quiz-result').style.display='block';
+  const pct=Math.round(qScore/qPool.length*100);
+  document.getElementById('res-pct').textContent=pct+'%';
+  document.getElementById('res-msg').textContent=
+    pct>=90?'🎉 優秀！合格圏内です！':
+    pct>=70?'👍 あと一息！苦手を復習しよう':
+    '📚 テキストに戻って復習しましょう';
+  document.getElementById('res-ok').textContent=qScore;
+  document.getElementById('res-ng').textContent=qPool.length-qScore;
+  document.getElementById('res-tot').textContent=qPool.length;
+  const ws=document.getElementById('wrong-summary');
+  if(qWrong.length>0){
+    ws.innerHTML=`<div style="font-size:12px;color:var(--ac2);margin-bottom:8px;">⚠️ 間違えた問題（${qWrong.length}問）→ 復習リストに追加済み</div>`+
+      qWrong.map(q=>`<div style="font-size:12px;color:var(--txd);padding:5px 0;border-bottom:1px solid var(--bd);">❌ ${q.q.substring(0,40)}…</div>`).join('');
+  } else {
+    ws.innerHTML='<div style="font-size:13px;color:var(--ac3);">🎯 全問正解！すばらしい！</div>';
+  }
+  if(pct>=80)confettiPop(true);
+  updateReviewBadge();
+}
+
+function updateReviewBadge(){
+  const cnt=STATE.getActiveReview().length;
+  const badge=document.getElementById('rev-badge');
+  badge.textContent=cnt;
+  badge.style.display=cnt>0?'inline':'none';
+}
+
+// ═══════════════ INIT ═══════════════
+renderHome();
+renderStudy();
+updateReviewBadge();
+showQuizMenu();
+</script>
+</body>
+</html>
